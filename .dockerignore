@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+venv/
+.env
+.DS_Store
+data/news.db
+data/news_export.csv
+model/saved/*.joblib
+*.log
+.git/
+.gitignore

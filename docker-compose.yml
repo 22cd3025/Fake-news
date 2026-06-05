@@ -1,0 +1,39 @@
+# Docker Compose for Fake News Detection System
+# Runs dashboard + periodic pipeline scraping
+
+version: '3.8'
+
+services:
+  # Streamlit Dashboard
+  dashboard:
+    build: .
+    container_name: fakenews-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./model/saved:/app/model/saved
+    restart: unless-stopped
+    command: streamlit run app.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true
+
+  # Pipeline Runner (runs once and exits — use with cron or manual trigger)
+  pipeline:
+    build: .
+    container_name: fakenews-pipeline
+    volumes:
+      - ./data:/app/data
+      - ./model/saved:/app/model/saved
+    command: python main.py --once
+    profiles:
+      - pipeline  # Only runs when explicitly called: docker compose --profile pipeline up pipeline
+
+  # Model Training (runs once and exits)
+  train:
+    build: .
+    container_name: fakenews-train
+    volumes:
+      - ./data:/app/data
+      - ./model/saved:/app/model/saved
+    command: python main.py --train
+    profiles:
+      - train  # Only runs when explicitly called: docker compose --profile train up train

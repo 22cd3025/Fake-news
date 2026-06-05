@@ -1,0 +1,5 @@
+Model,Test Accuracy,Test F1,Test Precision,Test Recall,Test ROC-AUC,CV Accuracy (mean±std)
+Logistic Regression,0.7273,0.6124,0.5289,0.7273,0.9583,0.7588±0.0418
+Naive Bayes,0.9545,0.9532,0.9572,0.9545,0.9479,0.9307±0.0444
+Random Forest,1.0,1.0,1.0,1.0,1.0,0.9889±0.0222
+SGD Classifier,0.8636,0.8667,0.8736,0.8636,0.849,0.9314±0.0679
